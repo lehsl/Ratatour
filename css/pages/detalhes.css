@@ -1,0 +1,430 @@
+/* ========================================================== */
+/* --- ARQUIVO /css/pages/detalhes.css (v5 - VIBE "SABOR") --- */
+/* ========================================================== */
+
+/* Fundo da página (cinza claro, para os cards brancos saltarem) */
+body {
+    background-color: #f8f9fa !important; 
+}
+
+/* --- 1. Container Principal --- */
+.container-detalhes-v2 {
+    max-width: 1140px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* --- 2. Cabeçalho (Título e Info Rápida) --- */
+.detalhes-header {
+    margin-bottom: 2rem; 
+}
+.detalhes-header h1 {
+    font-family: var(--fonte-titulos);
+    font-size: 3.5rem; /* Título maior e divertido */
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+}
+.header-info-bar {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 0.75rem; /* Mais espaço */
+    font-size: 1rem; /* Mais legível */
+    color: #555; 
+    font-weight: 500;
+}
+.header-info-bar .rating-box {
+    font-weight: 600;
+    color: var(--text-color);
+}
+.header-info-bar .rating-box i {
+    color: var(--primary-color); 
+    font-size: 1rem; /* Estrela maior */
+    margin-right: 4px;
+    vertical-align: -2px;
+}
+.header-info-bar .info-item i {
+    color: var(--primary-color); 
+    margin-right: 4px;
+    font-size: 1rem;
+    vertical-align: -2px;
+}
+.header-info-bar .info-dot {
+    color: #ccc; font-size: 0.8rem; opacity: 0.7;
+}
+
+/* --- 3. Carrossel (Estilizado) --- */
+.gallery-carousel {
+    margin-bottom: 3rem; 
+}
+.carousel-container {
+    max-width: 100%; 
+    margin: 0 auto;
+}
+.carousel-inner {
+    aspect-ratio: 16 / 9; 
+    border-radius: var(--border-radius-suave); /* 12px */
+    overflow: hidden;
+    background-color: #eee;
+    box-shadow: var(--sombra-media); /* Sombra mais forte */
+    border: 4px solid #fff; /* Borda branca interna */
+}
+.carousel-item img {
+    height: 100%; width: 100%;
+    object-fit: cover; 
+    transition: transform 6s ease; /* Animação de zoom BEM suave */
+}
+/* Efeito Ken Burns (Zoom) */
+.carousel-item.active img {
+    transform: scale(1.08);
+}
+.carousel-indicators button {
+    width: 12px; height: 12px; border-radius: 50%; /* Maiores */
+    background-color: var(--primary-color); 
+    border: 1px solid #fff;
+    opacity: 0.8;
+}
+.carousel-indicators button.active {
+    opacity: 1;
+}
+.carousel-control-prev-icon, .carousel-control-next-icon {
+    background-color: rgba(0,0,0,0.3);
+    border-radius: 50%;
+    width: 3rem;
+    height: 3rem;
+    background-size: 50%;
+}
+
+/* --- 4. Layout de 2 Colunas --- */
+.detalhes-layout-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: 2.5rem; 
+}
+.detalhes-col-main { min-width: 0; }
+.detalhes-col-aside { position: relative; }
+
+/* --- 5. Card Flutuante de Ações (Direita) --- */
+.card-acoes-flutuante {
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-suave);
+    box-shadow: var(--sombra-suave); 
+    padding: 1.5rem;
+    position: sticky;
+    top: 2rem;
+}
+
+/* Botões de Ação (Cardápio, Insta, etc) */
+.acoes-botoes {
+    display: grid; gap: 0.75rem; margin-bottom: 1.5rem;
+}
+.btn-acao-card {
+    display: flex; align-items: center; justify-content: center;
+    padding: 0.8rem; /* Mais "gordinho" */
+    border-radius: var(--border-radius-borbulha); /* Pílula */
+    text-decoration: none;
+    font-size: 1rem; font-weight: 600; /* Mais forte */
+    border: 2px solid var(--border-color);
+    color: var(--text-color); background-color: #fff;
+    transition: all 0.2s ease;
+}
+.btn-acao-card:hover {
+    border-color: var(--primary-color); 
+    color: var(--primary-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transform: translateY(-2px);
+}
+.btn-acao-card i {
+    margin-right: 0.75rem; font-size: 1.2rem;
+    color: var(--primary-color); 
+}
+
+/* Botão Favoritar (Estilo Amarelo) */
+.btn-favorito {
+    width: 100%; padding: 0.8rem; border-radius: var(--border-radius-borbulha);
+    font-size: 1rem; font-weight: 600;
+    background: none;
+    border: 2px solid var(--primary-color); 
+    color: var(--primary-color);
+    cursor: pointer; transition: all 0.2s ease;
+}
+.btn-favorito.favoritado {
+    background-color: var(--primary-color);
+    color: var(--secondary-color); /* Texto azul/grafite */
+}
+.btn-favorito:hover {
+    transform: scale(1.03);
+}
+.btn-favorito i { margin-right: 0.5rem; }
+
+/* Lista de Infos no Card (com Ícones Amarelos) */
+.info-card-lista {
+    margin-top: 2rem; padding-top: 1.5rem;
+    border-top: 1px solid #eee;
+}
+.info-card-lista h4 {
+    font-family: var(--fonte-titulos); font-size: 1.5rem; /* Maior */
+    margin-bottom: 1.5rem; color: var(--text-color);
+}
+.info-card-lista ul { list-style: none; padding: 0; margin: 0; }
+.info-card-lista li {
+    display: flex; align-items: flex-start; 
+    margin-bottom: 1.2rem; font-size: 0.95rem;
+}
+.info-card-lista li i {
+    font-size: 1.4rem; /* Ícones maiores */
+    color: var(--primary-color); 
+    margin-right: 1rem;
+    width: 24px; 
+    text-align: center;
+}
+.info-card-lista li div { display: flex; flex-direction: column; }
+.info-card-lista li strong {
+    font-weight: 600; color: var(--text-color); margin-bottom: 2px;
+}
+.info-card-lista li span { color: #666; line-height: 1.4; }
+
+/* --- 6. Conteúdo Principal (Esquerda - EM CARDS) --- */
+.detalhes-divider {
+    border: 0;
+    margin: 1.5rem 0; 
+}
+.detalhes-section {
+    background: #fff;
+    padding: 1.5rem 2rem; 
+    border-radius: var(--border-radius-suave);
+    box-shadow: var(--sombra-suave);
+    border: 1px solid var(--cor-borda);
+    margin-bottom: 1.5rem; 
+}
+
+.detalhes-section h2 {
+    font-family: var(--fonte-titulos); /* Fonte "divertida" */
+    font-size: 2rem; /* Títulos de seção maiores */
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    color: var(--text-color); 
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary-color); /* Borda amarela */
+    display: inline-block; /* Borda só no texto */
+}
+
+/* Destaques do Cardápio */
+.destaques-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+}
+.item-card {
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--border-radius-suave); /* 12px */
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+.item-card:hover {
+    box-shadow: var(--sombra-media);
+    transform: translateY(-3px);
+}
+.item-card img { width: 100%; height: 110px; object-fit: cover; }
+.item-card h4 {
+    font-family: var(--fonte-texto); font-size: 0.95rem; font-weight: 600;
+    color: var(--text-color); 
+    padding: 0.75rem 0.75rem 0 0.75rem;
+    margin-bottom: 0.25rem;
+}
+.item-card .item-preco {
+    font-size: 0.9rem; font-weight: 500; color: #555;
+    padding: 0 0.75rem 0.75rem 0.75rem;
+}
+.btn-ver-todos {
+    font-size: 0.95rem; font-weight: 600;
+    color: var(--secondary-color); /* Texto escuro */
+    background-color: #fff;
+    border: 2px solid var(--primary-color);
+    padding: 0.5rem 1rem; 
+    border-radius: var(--border-radius-borbulha); /* Pílula */
+    margin-top: 1.5rem; transition: all 0.2s ease;
+}
+.btn-ver-todos:hover {
+    background-color: var(--primary-color-light);
+    border-color: var(--active-color);
+    transform: scale(1.03);
+}
+
+/* Localização */
+.endereco-texto {
+    font-size: 1.1rem; font-weight: 500; color: #555;
+    margin-bottom: 1rem;
+}
+.endereco-texto i { color: var(--primary-color); margin-right: 0.5rem; }
+.mapa-container {
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--cor-borda); height: 350px;
+}
+.mapa-container iframe { border: 0; width: 100%; height: 100%; }
+
+/* Avaliações (Tudo amarelo) */
+.resumo-avaliacoes {
+    display: flex; flex-direction: column; /* Empilhado */
+    align-items: center; /* Centralizado */
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    background-color: var(--primary-color-light); /* Fundo creme */
+    padding: 1.5rem; border-radius: 12px;
+    border: 1px solid rgba(var(--primary-color-rgb), 0.3); /* Borda amarela suave */
+}
+.resumo-avaliacoes .nota-geral {
+    font-size: 3rem; font-weight: 400; /* Fonte mais leve */
+    font-family: var(--fonte-titulos);
+    color: var(--text-color); line-height: 1;
+}
+.estrelas-gerais {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    line-height: 1;
+}
+.total-avaliacoes { font-size: 0.9rem; color: #666; line-height: 1; }
+
+/* Formulário de avaliação (Amarelo) */
+.form-avaliacao-container {
+    background-color: #f8f9fa; /* Fundo cinza */
+    padding: 1.5rem; border-radius: 12px;
+    border: 1px solid var(--cor-borda);
+    margin-bottom: 2.5rem;
+}
+.form-avaliacao-container h4 {
+    font-size: 1.5rem; font-family: var(--fonte-titulos);
+    color: var(--text-color); margin-bottom: 1.5rem;
+    text-align: center;
+}
+.form-group { margin-bottom: 1rem; }
+.form-avaliacao-container label {
+    display: block; font-weight: 600;
+    margin-bottom: 0.5rem; font-size: 0.9rem;
+}
+.form-avaliacao-container select,
+.form-avaliacao-container textarea {
+    width: 100%; padding: 0.75rem 1rem; border: 1px solid #ccc;
+    border-radius: 8px; font-size: 1rem; background-color: #fff;
+    transition: all 0.2s ease;
+}
+.form-avaliacao-container select:focus,
+.form-avaliacao-container textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(var(--primary-color-rgb), .25);
+    outline: none;
+}
+.btn-avaliar-submit {
+    display: block; /* Botão centralizado */
+    width: 100%;
+    max-width: 300px; /* Largura máxima */
+    margin: 1.5rem auto 0 auto; /* Centraliza */
+    padding: 0.75rem 2rem;
+    font-size: 1.1rem; /* Fonte maior */
+    font-weight: 700; text-align: center;
+    background-color: var(--primary-color);
+    color: var(--secondary-color); /* Texto azul/grafite */
+    border: none; border-radius: var(--border-radius-borbulha); 
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(var(--primary-color-rgb), 0.3);
+}
+.btn-avaliar-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(var(--primary-color-rgb), 0.4);
+    filter: brightness(1.1);
+}
+.aviso-login {
+    background-color: var(--primary-color-light); 
+    color: var(--active-color); 
+    padding: 1rem 1.5rem; border-radius: 8px;
+    border: 1px solid var(--primary-color);
+    margin-bottom: 2rem; font-weight: 500;
+}
+.aviso-login p { margin: 0; }
+.aviso-login a { font-weight: 700; color: var(--active-color); text-decoration: underline; }
+.aviso-login i { margin-right: 0.5rem; }
+
+/* Lista de Comentários (Cards Individuais) */
+.lista-comentarios {
+    display: flex; flex-direction: column;
+    gap: 1.5rem;
+}
+.comentario {
+    background: #fff;
+    border: 1px solid var(--cor-borda);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    padding: 1.5rem;
+    border-radius: var(--border-radius-suave);
+    display: grid;
+    grid-template-columns: 1fr; /* Simplificado */
+    gap: 1rem;
+}
+.comentario-autor {
+    grid-column: 1 / -1; display: flex;
+    align-items: center; gap: 0.75rem;
+}
+.comentario-autor h4 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+.comentario-autor .data-avaliacao { font-size: 0.85rem; color: #777; }
+.comentario-conteudo { grid-column: 1 / -1; }
+
+.estrelas-comentario {
+    color: var(--primary-color); /* Estrelas Amarelas */
+    font-size: 1rem; margin-bottom: 0.5rem; display: block; 
+}
+.estrelas-comentario .bi-star { color: #ccc; }
+.comentario-conteudo p { margin-bottom: 0.5rem; line-height: 1.6; color: #444; }
+
+.btn-excluir-pequeno {
+    background: none; border: none; color: #dc3545;
+    padding: 0; font-size: 0.85rem; font-weight: 500;
+    text-decoration: underline; cursor: pointer;
+}
+.btn-excluir-pequeno:hover { color: #c82333; }
+
+/* --- 7. Modais (Galeria) --- */
+.modal-galeria-content {
+    background-color: rgba(0,0,0,0.85); border: none; border-radius: 0;
+}
+.modal-galeria-content .modal-header {
+    background: none; border: none; padding: 1rem 1.5rem;
+}
+.modal-galeria-content .modal-title {
+    color: #fff; font-family: var(--fonte-titulos);
+}
+.modal-galeria-content .btn-close {
+    background: none; border: none; color: #fff;
+    font-size: 1.5rem; opacity: 0.8; text-shadow: none;
+}
+.modal-galeria-content .btn-close:hover { opacity: 1; }
+.modal-galeria-content .modal-body {
+    padding: 0 4rem 4rem 4rem;
+}
+.modal-galeria-content .carousel-item img {
+    border-radius: 8px; max-height: 80vh; 
+    object-fit: contain; 
+}
+
+/* --- 8. Responsividade --- */
+@media (max-width: 991.98px) { /* Tablets */
+    .detalhes-layout-grid {
+        grid-template-columns: 1fr; 
+        gap: 2rem;
+    }
+    .detalhes-col-aside, .card-acoes-flutuante {
+        position: static;
+        top: auto;
+    }
+}
+@media (max-width: 768px) { /* Celulares */
+    .detalhes-header h1 { font-size: 2.2rem; }
+    .header-info-bar { font-size: 0.9rem; }
+    .carousel-inner { aspect-ratio: 4 / 3; }
+    .detalhes-layout-grid { margin-top: 2rem; gap: 1.5rem; }
+    .detalhes-section { margin-bottom: 1.5rem; padding: 1.2rem; }
+    .detalhes-divider { margin: 1.5rem 0; }
+    .detalhes-section h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+    .destaques-grid { grid-template-columns: 1fr 1fr; }
+    .comentario { grid-template-columns: 1fr; }
+}

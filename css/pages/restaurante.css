@@ -1,0 +1,397 @@
+/* ========================================================== */
+/* --- ARQUIVO /css/pages/restaurante.css (v7 - Ícones Corrigidos) --- */
+/* ========================================================== */
+
+/* Fundo da página (cinza claro) */
+body {
+    background-color: #f0f2f5 !important;
+}
+
+/* --- 1. Layout Principal --- */
+.container-restaurantes {
+    display: grid;
+    grid-template-columns: 280px 1fr; 
+    gap: 2rem; 
+    max-width: 1300px; 
+    margin: 2.5rem auto; 
+    padding: 0 1rem;
+    align-items: start; 
+}
+
+/* --- 2. Filtros (<aside>) --- */
+.filtros {
+    background-color: #fff; 
+    padding: 1.5rem;
+    border-radius: 12px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06); 
+    border: 1px solid #dee2e6;
+    height: fit-content; 
+}
+
+.filtros h2 {
+    font-family: var(--fonte-titulos);
+    font-size: 1.6rem; 
+    color: var(--secondary-color);
+    margin-bottom: 0.5rem; 
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary-color);
+    display: inline-block; 
+}
+
+/* Botão Limpar Filtros (Amarelo) */
+.btn-limpar-filtros {
+    display: block; 
+    text-align: center;
+    background: none; border: none;
+    color: var(--primary-color); 
+    font-size: 0.9rem;
+    font-weight: 600; 
+    padding: 0.5rem 0; 
+    margin-bottom: 1.5rem;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+.btn-limpar-filtros:hover {
+    background-color: var(--primary-color-light); 
+    text-decoration: underline;
+}
+.btn-limpar-filtros i {
+    margin-right: 0.4rem;
+    vertical-align: middle; 
+}
+
+.filtro-grupo {
+    margin-bottom: 1.5rem; padding-bottom: 1.5rem; 
+    border-bottom: 1px solid #f0f0f0; 
+}
+.filtro-grupo:last-of-type { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+
+.filtro-grupo h3 {
+    font-family: var(--fonte-texto); 
+    font-size: 1.05rem; 
+    font-weight: 600; 
+    color: var(--text-color);
+    margin-bottom: 0.8rem; 
+}
+
+/* Barra de Busca "Por Nome" */
+.filtro-grupo .form-control {
+    background-color: #f8f9fa; 
+    border: 1px solid #ced4da; 
+    border-radius: 8px; 
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.filtro-grupo .form-control:focus {
+    background-color: #fff; 
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(var(--primary-color-rgb), 0.25);
+}
+
+/* Checkboxes NATIVOS */
+.filtro-item {
+    display: flex; align-items: center; margin-bottom: 0.5rem;
+    cursor: pointer; padding: 6px 8px; 
+    border-radius: 6px; transition: background-color 0.2s ease;
+}
+.filtro-item:hover { background-color: var(--primary-color-light); }
+
+.filtro-item input[type="checkbox"],
+.filtro-item input[type="radio"] {
+    width: 1.1em; 
+    height: 1.1em;
+    margin-right: 10px;
+    flex-shrink: 0;
+    cursor: pointer;
+    accent-color: var(--primary-color); /* Colore o checkbox nativo */
+}
+
+.filtro-item .filtro-texto {
+    font-family: var(--fonte-texto); font-size: 0.95rem;
+    color: var(--text-color); flex-grow: 1;
+}
+.filtro-item input:checked ~ .filtro-texto {
+    color: var(--primary-color); font-weight: 600; 
+}
+
+/* ============================================= */
+/* --- CORREÇÃO FINAL: Ícones da Cozinha --- */
+/* ============================================= */
+.filtro-item i {
+    margin-right: 8px; 
+    color: var(--primary-color); /* Amarelo */
+    font-size: 1.2em; 
+    flex-shrink: 0; 
+    vertical-align: middle;
+    transition: color 0.2s ease;
+    
+    /* OBRIGATÓRIO para o ícone aparecer: Força a fonte do Bootstrap */
+    display: inline-block !important;
+    font-family: 'bootstrap-icons' !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+}
+/* Quando checado, o texto também fica amarelo */
+.filtro-item input:checked ~ i { 
+    color: var(--active-color); 
+}
+/* ============================================= */
+
+
+/* Link "Limpar preço" (Amarelo) */
+.limpar-radio {
+    display: block; font-size: 0.85rem; color: var(--primary-color);
+    text-decoration: none; margin-top: 5px; margin-left: 28px;
+    font-weight: 500;
+}
+.limpar-radio:hover { color: var(--active-color); text-decoration: underline; }
+
+/* Botões "Ver Todos" (Amarelo) */
+.filtros .btn-ver-todos {
+    color: var(--primary-color) !important; 
+    text-decoration: none !important; 
+    font-size: 0.9rem; padding: 0.2rem 0 !important;
+    border: none !important; background: none !important; 
+    font-weight: 600; 
+    margin-top: 0.5rem; display: inline-flex; 
+    align-items: center; box-shadow: none !important;
+    transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+.filtros .btn-ver-todos::after { 
+    content: "\F282"; font-family: 'bootstrap-icons';
+    margin-left: 4px; font-size: 0.8em;
+}
+.filtros .btn-ver-todos:hover {
+    color: var(--active-color) !important; 
+    text-decoration: underline !important;
+}
+
+
+/* Botão "Aplicar Filtros" (Intuitivo) */
+.btn-aplicar-filtros {
+    width: 100%; padding: 0.8rem;
+    background: var(--primary-color); 
+    color: var(--secondary-color); /* Texto escuro */
+    border: none; 
+    border-radius: 30px; /* PÍLULA */
+    font-size: 1rem; font-weight: 700; 
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(var(--primary-color-rgb), 0.3); 
+    margin-top: 1.5rem;
+}
+.btn-aplicar-filtros:hover {
+    transform: translateY(-2px); 
+    box-shadow: 0 6px 15px rgba(var(--primary-color-rgb), 0.4);
+    filter: brightness(1.1);
+}
+
+
+/* --- 4. Modais (Amarelo) --- */
+.modal-dialog { max-width: 650px; }
+.modal-content {
+    border-radius: 12px; 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--primary-color); 
+}
+.modal-header {
+    border-bottom: 1px solid var(--primary-color-light);
+    background-color: #fff; 
+    padding: 1.2rem 1.8rem; 
+    border-top-left-radius: 12px; 
+    border-top-right-radius: 12px;
+}
+.modal-title {
+    font-family: var(--fonte-titulos);
+    font-size: 1.4rem; 
+    color: var(--primary-color); 
+    font-weight: 700;
+}
+.modal-header .btn-close { opacity: 0.7; transition: opacity 0.2s ease; }
+.modal-header .btn-close:hover { opacity: 1; }
+
+.modal-body { padding: 1.8rem; }
+
+.filtro-grupo-modal {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); 
+    gap: 1rem;
+}
+.filtro-grupo-modal .filtro-item {
+    margin-bottom: 0; padding: 10px 14px; 
+    border: 1px solid var(--cor-borda); border-radius: 8px; 
+    background-color: #fff; box-shadow: none; 
+    transition: all 0.2s ease;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
+}
+.filtro-grupo-modal .filtro-item:hover {
+    border-color: var(--primary-color);
+    background-color: #fff; 
+    transform: translateY(-2px); 
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06); 
+}
+
+/* Ícones do Modal (Reforçados) */
+.modal-body .filtro-com-icones .filtro-item i {
+    color: var(--primary-color);
+    display: inline-block !important; font-family: "bootstrap-icons" !important; 
+    margin-right: 8px; font-size: 1.1em;
+    flex-shrink: 0; vertical-align: middle; 
+    transition: color 0.2s ease;
+}
+.modal-body .filtro-com-icones .filtro-item .filtro-texto {
+    display: inline-block !important;
+    transition: color 0.2s ease, font-weight 0.2s ease;
+}
+/* Item MARCADO no modal */
+.filtro-grupo-modal .filtro-item input[type="checkbox"]:checked + i {
+    color: var(--active-color); 
+}
+.filtro-grupo-modal .filtro-item input[type="radio"]:checked + span.filtro-texto,
+.filtro-grupo-modal .filtro-item input[type="checkbox"]:checked ~ .filtro-texto {
+    color: var(--primary-color); 
+    font-weight: 600; 
+}
+
+.modal-footer {
+    border-top: 1px solid #eee; padding: 1.2rem 1.8rem; 
+    background-color: #f8f9fa; 
+    display: flex; justify-content: flex-end; 
+    border-bottom-left-radius: 12px; 
+    border-bottom-right-radius: 12px;
+}
+/* Botão "Confirmar" no modal */
+.modal-footer .btn-primary {
+    background: var(--primary-color); 
+    color: var(--secondary-color); 
+    border: none; 
+    border-radius: 30px; /* PÍLULA */
+    font-size: 1rem; font-weight: 700; 
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(var(--primary-color-rgb), 0.3); 
+    padding: 0.7rem 1.8rem; 
+}
+.modal-footer .btn-primary:hover {
+    transform: translateY(-2px); 
+    box-shadow: 0 6px 15px rgba(var(--primary-color-rgb), 0.4);
+    filter: brightness(1.1);
+}
+
+/* --- 5. Resultados (<section>) --- */
+.lista-resultados h1 {
+    font-family: var(--fonte-titulos);
+    font-size: 2.4rem; 
+    margin-bottom: 0.5rem;
+    color: var(--secondary-color);
+    padding-left: 0; 
+    text-align: left; 
+}
+.lista-resultados > p {
+    color: #6c757d;
+    margin-bottom: 2.5rem; 
+    padding-left: 0;
+    font-size: 1rem;
+}
+
+.grid-restaurantes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+    gap: 1.8rem; 
+}
+
+/* Cards de Restaurante */
+.restaurant-card {
+    background-color: #fff; 
+    border: 1px solid var(--cor-borda); 
+    box-shadow: var(--sombra-suave); 
+    border-radius: 12px; 
+    display: flex; flex-direction: column;
+    transition: all 0.3s ease; 
+}
+.restaurant-card:hover {
+    transform: translateY(-8px); 
+    box-shadow: var(--sombra-media); 
+}
+.restaurant-card a {
+    text-decoration: none; color: inherit; 
+    display: flex; flex-direction: column; 
+    height: 100%; 
+}
+.restaurant-card img {
+    width: 100%; height: 200px; object-fit: cover; 
+    border-top-left-radius: 12px; 
+    border-top-right-radius: 12px;
+}
+.restaurant-card .card-content {
+    padding: 1.2rem; 
+    flex-grow: 1; 
+    display: flex; flex-direction: column;
+    min-height: 3.2rem; /* Altura suficiente para 2 linhas */
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Corta se passar de 2 linhas */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+    justify-content: flex-start;
+}
+.restaurant-card .card-content h3 {
+    font-family: var(--fonte-titulos); 
+    font-size: 1.3rem; 
+    color: var(--secondary-color);
+    margin-bottom: 0.75rem; 
+    min-height: 3rem; /* Força altura de 2 linhas */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.restaurant-card .card-info {
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 0.6rem; 
+    margin-top: 0;
+    padding-top: 0; 
+    font-size: 0.85rem;
+}
+.restaurant-card .card-info span {
+    background-color: #f8f9fa;
+    padding: 0.3rem 0.7rem; 
+    border-radius: 15px;
+    color: #6c757d; 
+    font-weight: 500;
+}
+.restaurant-card .card-info .rating {
+    background-color: var(--primary-color-light); 
+    color: var(--active-color); 
+    font-weight: 700;
+}
+
+/* Mensagem "Nenhum resultado" */
+.alert.alert-warning {
+    border-radius: 12px; background-color: #fff3cd;
+    border-color: #ffeeba; color: #856404;
+}
+
+/* --- 6. Responsividade --- */
+@media (max-width: 991.98px) { /* Tablets */
+    .container-restaurantes { grid-template-columns: 1fr; }
+    .filtros { position: static; max-height: none; overflow-y: visible; margin-bottom: 2rem; }
+    .lista-resultados h1, .lista-resultados > p { text-align: center; }
+    .grid-restaurantes { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+}
+@media (max-width: 576px) { /* Celulares */
+    .container-restaurantes { margin: 1.5rem auto; gap: 1.5rem; }
+    .filtros { padding: 1.2rem; }
+    .filtros h2 { font-size: 1.4rem; }
+    .lista-resultados h1 { font-size: 1.8rem; }
+    .grid-restaurantes { grid-template-columns: 1fr; gap: 1rem; }
+    .restaurant-card img { height: 160px; }
+    .restaurant-card .card-content { padding: 1rem; }
+    .restaurant-card .card-content h3 { font-size: 1.15rem; }
+}

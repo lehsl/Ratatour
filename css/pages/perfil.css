@@ -1,0 +1,439 @@
+/* --- CSS para a página de Perfil --- */
+
+/* Estilo do container principal da página de perfil */
+.container-perfil {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem; /* Espaçamento entre as seções */
+}
+
+.container-perfil h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+/* Linha decorativa abaixo do título principal */
+.container-perfil h1::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background-color: var(--secondary-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+/* Estilo para cada "card" de seção */
+.perfil-card {
+    background-color: var(--background-color);
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    padding: 2.5rem;
+    border: 1px solid #e0e0e0;
+}
+
+.perfil-card h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+    color: var(--secondary-color);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--light-gray);
+    padding-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Ícones para os títulos das seções (opcional, se quiser adicionar) */
+/*
+.dados-usuario h2::before { content: "\f4d7"; font-family: "bootstrap-icons"; }
+.preferencias-usuario h2::before { content: "\f533"; font-family: "bootstrap-icons"; }
+.minhas-avaliacoes h2::before { content: "\f4cf"; font-family: "bootstrap-icons"; }
+.meus-favoritos h2::before { content: "\f443"; font-family: "bootstrap-icons"; }
+*/
+
+
+/* --- Seção Meus Dados --- */
+.dados-usuario .dados-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.perfil-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+    padding: 3px;
+    background-color: var(--light-gray); /* Fundo caso a imagem não carregue */
+    font-size: 3.5rem; /* Para o ícone padrão */
+    color: var(--secondary-color); /* Cor do ícone padrão */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Se for uma imagem de verdade */
+.dados-usuario .profile-image { /* Adicione esta classe à tag <img> no HTML */
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary-color);
+    padding: 3px;
+}
+
+.dados-usuario .dados-texto h3 {
+    font-size: 1.5rem;
+    color: var(--text-color);
+    margin-bottom: 0.3rem;
+    font-weight: 600;
+}
+
+.dados-usuario .dados-texto p {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 1.2rem;
+}
+
+.btn-editar {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(var(--secondary-color-rgb), 0.2);
+}
+
+.btn-editar:hover {
+    background-color: #24354B; /* Tom mais escuro do secondary */
+    transform: translateY(-2px);
+    color: white;
+}
+
+/* --- Seção Minhas Preferências Gastronômicas --- */
+.preferencias-usuario .description {
+    font-size: 1rem;
+    color: #555;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+/* Estilos do Acordeão Bootstrap */
+.accordion-item {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden; /* Para garantir que o border-radius funcione */
+}
+
+.accordion-header {
+    background-color: var(--light-gray);
+    border-bottom: 1px solid #ddd;
+}
+
+.accordion-button {
+    font-weight: 600;
+    color: var(--secondary-color) !important;
+    font-size: 1.1rem;
+    padding: 1rem 1.5rem;
+    background-color: #f8f8f8 !important; /* Mais claro */
+    border-bottom: 1px solid #eee; /* Linha de separação */
+    transition: background-color 0.3s ease;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: var(--primary-color-light) !important; /* Use uma cor mais suave aqui */
+    color: #333 !important; /* Cor mais escura para o texto quando ativo */
+    box-shadow: none;
+    border-bottom-color: var(--primary-color);
+}
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(var(--primary-color-rgb), .25); /* Cor primária para o focus */
+    border-color: var(--primary-color);
+}
+
+.accordion-body {
+    padding: 1.5rem 2rem;
+    background-color: var(--background-color);
+}
+
+/* Grid de checkboxes */
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* 3 colunas em telas maiores */
+    gap: 1rem;
+}
+
+.form-check {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem; /* Espaço entre os checkboxes */
+}
+
+.form-check-input {
+    width: 1.25em; /* Tamanho do checkbox */
+    height: 1.25em;
+    margin-right: 0.75rem;
+    border: 2px solid var(--secondary-color);
+    border-radius: 0.25rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(var(--primary-color-rgb), .25);
+}
+
+.form-check-label {
+    font-size: 1rem;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+/* Botões de ação do formulário de preferências */
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+    justify-content: flex-end; /* Alinha à direita */
+}
+
+.form-actions .btn {
+    padding: 0.8rem 1.8rem;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.form-actions .btn:first-child { /* Botão "Salvar Preferências" */
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 10px rgba(var(--primary-color-rgb), 0.2);
+}
+
+.form-actions .btn:first-child:hover {
+    background-color: #C79500; /* Tom mais escuro */
+    transform: translateY(-2px);
+}
+
+.form-actions .btn-secondary { /* Botão "Gerar Rota Sugerida" */
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 10px rgba(var(--secondary-color-rgb), 0.2);
+}
+.form-actions .btn-secondary:hover {
+    background-color: #24354B; /* Tom mais escuro */
+    transform: translateY(-2px);
+    color: white; /* Garante que a cor do texto permaneça branca */
+}
+
+/* --- Seção Minhas Avaliações Recentes --- */
+.lista-minhas-avaliacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.avaliacao-item {
+    background-color: var(--light-gray);
+    padding: 1.2rem;
+    border-radius: 10px;
+    border-left: 5px solid var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.avaliacao-item p {
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+.avaliacao-item a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.avaliacao-item a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.btn-ver-todas {
+    display: block;
+    width: fit-content;
+    margin-top: 2rem;
+    margin-left: auto; /* Alinha à direita */
+    margin-right: auto; /* Alinha à direita */
+    background-color: transparent;
+    border: 2px solid var(--secondary-color);
+    color: var(--secondary-color);
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-ver-todas:hover {
+    background-color: var(--secondary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* --- Seção Meus Restaurantes Favoritos --- */
+.lista-favoritos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.favorito-item {
+    display: flex;
+    align-items: center;
+    background-color: var(--background-color);
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+    transition: transform 0.2s ease;
+}
+
+.favorito-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.favorito-img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    flex-shrink: 0; /* Impede que a imagem encolha */
+}
+
+.favorito-info {
+    padding: 1rem 1.2rem;
+}
+
+.favorito-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+}
+
+.favorito-info h3 a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.favorito-info h3 a:hover {
+    color: var(--primary-color);
+}
+
+.favorito-info p {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 0;
+}
+
+/* --- Responsividade --- */
+@media (max-width: 768px) {
+    .container-perfil {
+        padding: 0 1rem;
+        gap: 2rem;
+    }
+
+    .container-perfil h1 {
+        font-size: 2.2rem;
+    }
+
+    .perfil-card {
+        padding: 2rem;
+    }
+
+    .perfil-card h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .dados-usuario .dados-conteudo {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .dados-usuario .dados-texto {
+        margin-top: 1rem;
+    }
+
+    .checkbox-grid {
+        grid-template-columns: 1fr; /* Uma coluna em telas menores */
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .lista-favoritos {
+        grid-template-columns: 1fr; /* Uma coluna em telas menores */
+    }
+    
+    .favorito-item {
+        flex-direction: column; /* Empilha imagem e info */
+        text-align: center;
+    }
+    .favorito-img {
+        width: 100%; /* Imagem ocupa a largura total */
+        height: 150px; /* Altura fixa para a imagem */
+        border-radius: 10px 10px 0 0;
+    }
+    .favorito-info {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container-perfil h1 {
+        font-size: 1.8rem;
+    }
+    .perfil-card {
+        padding: 1.5rem;
+    }
+    .perfil-card h2 {
+        font-size: 1.3rem;
+    }
+    .perfil-avatar {
+        width: 70px;
+        height: 70px;
+        font-size: 2.5rem;
+    }
+    .dados-usuario .dados-texto h3 {
+        font-size: 1.3rem;
+    }
+    .accordion-button {
+        font-size: 1rem;
+        padding: 0.8rem 1.2rem;
+    }
+}

@@ -1,0 +1,127 @@
+/* ratatour/css/pages/faq.css */
+
+/* Container principal da página FAQ */
+.container-faq {
+    max-width: 960px; /* Largura máxima para o conteúdo */
+    margin: 40px auto; /* Espaçamento superior/inferior e centralização */
+    padding: 0 15px; /* Preenchimento lateral para telas pequenas */
+}
+
+/* Título principal */
+.container-faq .titulo-principal {
+    font-size: 2.8em;
+    font-weight: bold;
+    color: var(--primary-color, #ff6b6b); /* Usando variável de cor definida em main.css ou similar, com fallback */
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Subtítulo/Parágrafo introdutório */
+.container-faq .subtitulo {
+    font-size: 1.1em;
+    color: var(--text-muted-color, #6c757d); /* Cor para texto mais suave, com fallback */
+    text-align: center;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+/* Container do acordeão */
+.faq-accordion {
+    margin-top: 30px;
+}
+
+/* Item individual do acordeão */
+.faq-item {
+    background-color: var(--white-color, #ffffff); /* Fundo branco para cada item */
+    border: 1px solid var(--border-color, #dee2e6); /* Borda sutil */
+    border-radius: 8px; /* Cantos arredondados */
+    margin-bottom: 15px; /* Espaçamento entre os itens */
+    overflow: hidden; /* Garante que o border-radius seja aplicado */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* Sombra leve para profundidade */
+}
+
+/* Botão da pergunta (cabeçalho do acordeão) */
+.faq-pergunta {
+    width: 100%;
+    background-color: var(--light-bg-color, #f8f9fa); /* Fundo mais claro para o cabeçalho */
+    color: var(--secondary-color, #343a40); /* Cor do texto da pergunta */
+    padding: 18px 25px;
+    text-align: left;
+    font-size: 1.15em;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease, color 0.3s ease, border-bottom 0.3s ease;
+    border-bottom: 1px solid transparent; /* Para transição de borda quando expandido */
+}
+
+.faq-pergunta:hover {
+    background-color: var(--hover-bg-color, #e9ecef); /* Fundo no hover */
+    color: var(--primary-color, #ff6b6b);
+}
+
+/* Estilo do botão quando expandido (ativo) */
+.faq-pergunta[aria-expanded="true"] {
+    background-color: var(--light-accent-color, #ffe6e6); /* Cor de fundo quando ativo */
+    color: var(--primary-color, #ff6b6b); /* Cor do texto quando ativo */
+    border-bottom: 1px solid var(--primary-color, #ff6b6b); /* Borda inferior quando ativo */
+    border-radius: 8px 8px 0 0; /* Apenas os cantos superiores arredondados */
+}
+
+/* Ícone da seta (Bootstrap Icons) */
+.faq-pergunta i {
+    font-size: 1.1em;
+    transition: transform 0.3s ease-in-out;
+    color: var(--icon-color, #6c757d); /* Cor padrão do ícone */
+}
+
+/* Rotação do ícone quando expandido */
+.faq-pergunta[aria-expanded="true"] i {
+    transform: rotate(180deg);
+    color: var(--primary-color, #ff6b6b); /* Cor do ícone quando ativo */
+}
+
+/* Conteúdo da resposta do acordeão */
+.faq-resposta {
+    max-height: 0; /* Escondido por padrão */
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out; /* Transição para altura e padding */
+    padding: 0 25px; /* Padding horizontal inicial */
+    background-color: var(--white-color, #ffffff); /* Fundo do corpo */
+}
+
+/* Estilo do conteúdo quando expandido (controlado pela classe 'expanded' do JS) */
+.faq-resposta.expanded {
+    max-height: 500px; /* Um valor grande o suficiente para acomodar o conteúdo */
+    padding: 20px 25px; /* Padding quando aberto */
+}
+
+.faq-resposta p {
+    margin-bottom: 0; /* Remove margem inferior padrão de parágrafos */
+    color: var(--text-color, #495057); /* Cor do texto do corpo */
+    line-height: 1.7;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .container-faq .titulo-principal {
+        font-size: 2.2em;
+    }
+    .container-faq .subtitulo {
+        font-size: 1em;
+        margin-bottom: 30px;
+    }
+    .faq-pergunta {
+        font-size: 1em;
+        padding: 15px 20px;
+    }
+    .faq-resposta {
+        padding: 0 20px;
+    }
+    .faq-resposta.expanded {
+        padding: 15px 20px;
+    }
+}

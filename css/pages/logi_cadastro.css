@@ -1,0 +1,81 @@
+/* ---- CSS CORRIGIDO E FINALIZADO ---- */
+
+/* 1. Corpo da página */
+.login-page {
+    display: flex;
+    flex-direction: column; /* <-- MUDANÇA 1: Empilha os itens verticalmente */
+    min-height: 100vh;
+    background-color: #f4f7f6;
+}
+
+/* 2. Área Principal (main) */
+/* Esta nova regra faz a mágica da centralização */
+.login-page main.container {
+    flex-grow: 1; /* <-- MUDANÇA 2: Faz o <main> crescer e ocupar o espaço vago */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 3. O Card de Login (seu .form-container) */
+.form-container {
+    width: 100%;
+    max-width: 450px;
+    background-color: #ffffff;
+    padding: 40px 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* 4. Grupos do formulário */
+.form-container .form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+/* 5. Inputs (precisam da classe .form-control no HTML) */
+.form-control {
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #2d3e50;
+    box-shadow: 0 0 0 3px rgba(45, 62, 80, 0.15);
+}
+
+/* 6. Botão (precisa da classe .btn-login-custom no HTML) */
+.btn-login-custom {
+    background-color: #e85d4d;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.btn-login-custom:hover {
+    background-color: #d14b3a;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(232, 93, 77, 0.4);
+}
+
+/* 7. Link de cadastro */
+.form-container .form-link {
+    margin-top: 2rem;
+}
+
+.form-container .form-link a {
+    color: #2d3e50;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.form-container .form-link a:hover {
+    text-decoration: underline;
+}

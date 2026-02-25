@@ -1,0 +1,462 @@
+.hero {
+    height: 500px; /* Altura da seção */
+    background-image: url('../../assets/img/imagprin.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative; /* Essencial para o overlay */
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white; /* Cor do texto */
+    padding: 20px;
+}
+
+/* Adicionar o overlay escuro na seção hero */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Preto com 50% de opacidade */
+    z-index: 1; /* Garante que o overlay fique abaixo do conteúdo */
+}
+
+/* Garante que o conteúdo (texto e formulário) fique acima do overlay */
+.hero > * {
+    z-index: 2;
+    position: relative;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif; /* Use a fonte para títulos */
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); 
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    line-height: 1.5;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.search-form {
+    display: flex;
+    gap: 15px;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 12px 25px;
+    border-radius: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    flex-wrap: wrap; 
+    justify-content: center; 
+}
+
+.search-form input {
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 1rem;
+    outline: none;
+    width: 200px; 
+    flex-grow: 1; 
+    max-width: 250px; 
+}
+
+.search-form button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.search-form button:hover {
+    background-color: #C79500; 
+}
+
+/* --- ESTILOS GERAIS DAS SEÇÕES --- */
+.categories,
+.gastronomic-route,
+.featured-places {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px 0;
+    /* REMOVIDO: text-align: center; para que os títulos possam ser alinhados individualmente */
+}
+
+/* --- ESTILO DOS TÍTULOS H2 DAS SEÇÕES --- */
+.categories h2,
+.gastronomic-route h2,
+.featured-places h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--secondary-color);
+    margin-bottom: 30px;
+}
+
+/* ESPECÍFICO PARA "NAVEGUE POR CATEGORIAS": ALINHAR À ESQUERDA E TAMANHO MENOR */
+.categories h2 {
+    text-align: left; /* Alinha o título à esquerda */
+    font-size: 2rem; /* Reduz o tamanho da fonte (era 2.5rem) */
+    padding-left: 10px; /* Adiciona um pequeno padding à esquerda para não colar na borda */
+}
+
+/* Estilo para a lista de categorias */
+.category-list {
+    display: flex; /* Para organizar os itens lado a lado */
+    justify-content: center; /* Centraliza os itens horizontalmente */
+    gap: 20px; /* Espaçamento entre os cards de categoria */
+    flex-wrap: wrap; /* Permite que os itens quebrem linha em telas menores */
+}
+
+/* Estilo para cada item de categoria (o link <a>) */
+.category-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    padding: 20px; /* Aumenta o padding interno para o card ficar maior */
+    border-radius: 18px; /* Levemente mais arredondado */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1); /* Sombra um pouco mais proeminente */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 200px; /* Aumenta a largura fixa para os cards (era 180px) */
+    text-align: center;
+    position: relative; /* Necessário para z-index ou outros efeitos futuros */
+    overflow: hidden; /* Garante que nada transborde */
+}
+
+.category-item:hover {
+    transform: translateY(-8px); /* Move o card um pouco mais para cima no hover */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); /* Sombra mais intensa no hover */
+}
+
+.category-item img {
+    width: 120px; /* Aumenta o tamanho da imagem (era 100px) */
+    height: 120px; /* Mantém proporção */
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 15px; /* Aumenta o espaçamento */
+    border: 4px solid var(--primary-color); /* Borda mais grossa (era 3px) */
+    padding: 4px; /* Aumenta o padding interno da borda */
+}
+
+.category-item span {
+    font-size: 1.2rem; /* Aumenta o tamanho da fonte do texto (era 1.1rem) */
+    font-weight: 700; /* Deixa o texto mais bold (era 600) */
+    color: var(--secondary-color);
+}
+
+/* Estilo para o botão de Login/Cadastro (já existente, só para garantir que está no tom certo) */
+.btn-login {
+    background-color: var(--primary-color);
+    color: white !important; /* !important para sobrescrever se houver outra regra */
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-login:hover {
+    background-color: #C79500; /* Tom mais escuro no hover */
+}
+
+/* --- ESTILO GERAL DA SEÇÃO "CRIE SUA ROTA GASTRONÔMICA PERSONALIZADA" --- */
+.gastronomic-route {
+    background-color: #E0F2F7; /* Um azul claro suave, como no design (pode ajustar a cor) */
+    padding: 50px 20px; /* Mais padding para dar espaço */
+    border-radius: 20px; /* Bordas arredondadas para a seção */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); /* Sombra suave para destacar o bloco */
+    margin: 60px auto; /* Aumenta o espaçamento em relação às outras seções */
+    display: flex; /* Usar flexbox para alinhar conteúdo */
+    flex-direction: column; /* Conteúdo em coluna */
+    align-items: center; /* Centraliza itens horizontalmente */
+    position: relative; /* Para posicionar o ícone de mapa */
+    overflow: hidden; /* Garante que o ícone de mapa não transborde */
+}
+
+.gastronomic-route h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; /* Um pouco maior para o título principal da seção */
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    text-align: center; /* Garante que o título esteja centralizado */
+    max-width: 800px; /* Limita a largura do título */
+}
+
+.gastronomic-route p {
+    font-size: 1.15rem;
+    color: var(--text-color);
+    margin-bottom: 30px;
+    max-width: 700px; /* Limita a largura do parágrafo */
+    line-height: 1.6;
+    text-align: center; /* Centraliza o texto */
+}
+
+.gastronomic-route button {
+    background-color: var(--primary-color); /* Cor principal do seu tema */
+    color: white;
+    border: none;
+    padding: 15px 30px; /* Botão maior */
+    border-radius: 30px; /* Botão bem arredondado */
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* Sombra para o botão */
+}
+
+.gastronomic-route button:hover {
+    background-color: #C79500; /* Tom mais escuro no hover */
+    transform: translateY(-3px); /* Efeito de "levantar" no hover */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}   
+
+.gastronomic-route::before {
+    content: '';
+    position: absolute;
+
+    /* --- POSICIONAMENTO NO CANTO SUPERIOR ESQUERDO --- */
+    top: 100px;   /* 25px de distância do topo */
+    left: 70px;  /* 25px de distância da esquerda (valores iguais = alinhamento perfeito) */
+    
+    width: 100px;  /* Voltando para um tamanho menor, que fica melhor no canto */
+    height: 100px;
+
+    background-image: url('../../assets/img/icons/location.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.3; /* Um pouco mais visível que a versão centralizada */
+    z-index: 0;
+}
+
+/* Ajuste para telas menores */
+@media (max-width: 768px) {
+    .gastronomic-route h2 {
+        font-size: 2rem;
+    }
+
+    .gastronomic-route p {
+        font-size: 1rem;
+    }
+
+    .gastronomic-route button {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+
+    .gastronomic-route::before {
+        width: 40px;
+        height: 40px;
+        top: 15px;
+        left: 15px;
+    }
+}
+
+/* --- ESTILO GERAL DA SEÇÃO "POPULARES DA SEMANA" --- */
+.featured-places {
+    width: 90%;
+    max-width: 1200px;
+    margin: 60px auto; /* Espaçamento da seção */
+    padding: 20px 0;
+    text-align: center; /* Centraliza o título, se desejar. Se não, remova. */
+}
+
+/* Título da seção (já deve estar estilizado pelas regras anteriores, mas aqui para referência) */
+.featured-places h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; /* Ajuste o tamanho se quiser diferente dos outros h2 */
+    color: var(--secondary-color);
+    margin-bottom: 30px;
+    text-align: left; /* Alinha à esquerda, como no design de exemplo */
+    padding-left: 10px; /* Pequeno espaçamento da borda */
+}
+
+/* Estilo para a lista de cards de lugares */
+.places-list {
+    display: flex;
+    justify-content: center; /* Centraliza os cards */
+    gap: 25px; /* Espaçamento entre os cards */
+    flex-wrap: wrap; /* Permite que os cards quebrem linha em telas menores */
+}
+
+/* Estilo para cada card de lugar popular */
+.place-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none; /* Remove sublinhado do link */
+    color: var(--text-color);
+    background-color: var(--background-color);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08); /* Sombra suave */
+    overflow: hidden; /* Garante que a imagem arredondada funcione bem */
+    width: 280px; /* Largura fixa para os cards (ajuste conforme necessário) */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: left; /* Alinha o texto dentro do card à esquerda */
+}
+
+.place-card:hover {
+    transform: translateY(-8px); /* Efeito de "levantar" ao passar o mouse */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); /* Sombra mais intensa */
+}
+
+.place-card img {
+    width: 100%; /* Imagem ocupa toda a largura do card */
+    height: 180px; /* Altura fixa para as imagens */
+    object-fit: cover; /* Garante que a imagem cubra o espaço sem distorcer */
+    border-radius: 15px 15px 0 0; /* Arredonda apenas os cantos superiores */
+}
+
+.place-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    margin: 15px 15px 5px 15px; /* Espaçamento interno para o título */
+}
+
+.place-card p {
+    font-size: 0.95rem;
+    color: #666; /* Cor mais suave para a descrição */
+    margin: 0 15px 15px 15px; /* Espaçamento interno para o parágrafo */
+    line-height: 1.4;
+}
+
+.place-card p span {
+    font-weight: 500;
+    color: var(--primary-color); /* Destaca o bairro com a cor principal */
+}
+
+/* --- Ajustes de responsividade para telas menores --- */
+@media (max-width: 768px) {
+    .place-card {
+        width: calc(50% - 20px); /* Dois cards por linha em tablets */
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .place-card {
+        width: 100%; /* Um card por linha em celulares */
+    }
+}
+
+/* --- ESTILO GERAL DO RODAPÉ --- */
+footer {
+    background-color: var(--secondary-color); /* Usando o azul escuro para o fundo do rodapé */
+    color: #e0e0e0; /* Cor clara para o texto no fundo escuro */
+    padding: 40px 0;
+    font-size: 0.95rem;
+}
+
+.container-footer {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; /* Espaça as colunas */
+    flex-wrap: wrap; /* Permite que as colunas quebrem linha */
+    gap: 30px; /* Espaçamento entre as colunas */
+}
+
+.footer-column {
+    flex: 1; /* Permite que as colunas cresçam para preencher o espaço */
+    min-width: 220px; /* Largura mínima para cada coluna antes de quebrar */
+}
+
+.footer-column h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--primary-color); /* Títulos das colunas com a cor principal */
+    margin-bottom: 20px;
+}
+
+.footer-column p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.footer-column ul {
+    list-style: none; /* Remove as bolinhas da lista */
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+    text-decoration: none;
+    color: #e0e0e0; /* Cor dos links no rodapé */
+    transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+    color: var(--primary-color); /* Altera a cor no hover */
+}
+
+/* --- Redes Sociais --- */
+.redes-sociais {
+    display: flex;
+    gap: 15px; /* Espaçamento entre os ícones */
+    margin-top: 20px;
+}
+
+.redes-sociais img {
+    width: 35px; /* Tamanho dos ícones */
+    height: 35px;
+    filter: invert(100%) saturate(0%); /* Deixa os ícones brancos */
+    transition: filter 0.3s ease;
+}
+
+.redes-sociais a:hover img {
+    filter: invert(60%) sepia(80%) saturate(1000%) hue-rotate(-20deg) brightness(100%) contrast(100%); /* Cor primária no hover */
+}
+
+/* --- Linha horizontal (HR) --- */
+hr {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); /* Linha fina e suave */
+    margin: 0 auto;
+    width: 90%;
+    max-width: 1200px;
+    margin-top: -1px; /* Ajusta para não criar espaço extra */
+}
+
+
+/* --- Ajustes de responsividade para o Rodapé --- */
+@media (max-width: 768px) {
+    .container-footer {
+        flex-direction: column; /* Colunas empilham em telas menores */
+        align-items: center; /* Centraliza as colunas */
+        text-align: center; /* Centraliza o texto dentro das colunas */
+    }
+
+    .footer-column {
+        min-width: unset; /* Remove largura mínima */
+        width: 100%; /* Ocupa a largura total */
+        margin-bottom: 30px; /* Espaçamento entre as colunas empilhadas */
+    }
+
+    .footer-column:last-child {
+        margin-bottom: 0; /* Remove margem da última coluna */
+    }
+
+    .redes-sociais {
+        justify-content: center; /* Centraliza os ícones */
+    }
+
+    .footer-column h3 {
+        margin-top: 20px; /* Espaçamento entre o hr e o primeiro h3 em telas menores */
+    }
+}
+

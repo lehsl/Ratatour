@@ -1,0 +1,163 @@
+/* ========================================================== */
+/* --- ARQUIVO /css/pages/cadastro_local.css --- */
+/* ========================================================== */
+
+/* Fundo cinza para a página */
+body {
+    background-color: #f0f2f5 !important;
+}
+
+/* O "card" branco que segura o formulário */
+.form-container-card {
+    max-width: 900px;
+    margin: 2.5rem auto;
+    background-color: #fff;
+    padding: 2.5rem 3rem;
+    border-radius: var(--border-radius-suave, 12px);
+    box-shadow: var(--sombra-media);
+    border: 1px solid var(--border-color);
+}
+
+.form-container-card h1 {
+    font-family: var(--fonte-titulos);
+    font-size: 2.5rem;
+    font-weight: 400;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+.form-container-card .lead {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 2.5rem;
+}
+
+/* Títulos das seções (H3) */
+.form-section-title {
+    font-family: var(--fonte-titulos);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--secondary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+    margin: 2rem 0 1.5rem 0;
+}
+
+/* Estilo dos campos do formulário */
+.form-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 0.3rem;
+}
+
+.form-control,
+.form-select {
+    font-family: var(--fonte-texto);
+    font-size: 1rem;
+    padding: 0.75rem 1rem;
+    background-color: #f8f9fa; /* Fundo cinza claro */
+    border: 1px solid var(--border-color);
+    border-radius: 8px; /* Borda suave */
+    transition: all 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: #fff;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(var(--primary-color-rgb), 0.25);
+    outline: none;
+}
+
+textarea.form-control {
+    min-height: 120px;
+}
+
+.form-text {
+    font-size: 0.85rem;
+    color: #6c757d;
+}
+
+/* Botão de Envio (Estilo Pílula Divertida) */
+.btn-submit-local {
+    width: 100%;
+    max-width: 400px;
+    margin: 2.5rem auto 0 auto;
+    display: block;
+    padding: 0.8rem 2rem;
+    font-family: var(--fonte-titulos);
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--secondary-color); /* Texto escuro */
+    background: var(--primary-color);
+    border: none;
+    border-radius: var(--border-radius-borbulha, 30px);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(var(--primary-color-rgb), 0.4);
+}
+
+.btn-submit-local:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(var(--primary-color-rgb), 0.5);
+    filter: brightness(1.1);
+}
+
+/* ========================================================== */
+/* --- ARQUIVO /css/pages/cadastro_local.css (UI UPGRADE - SELECTS) --- */
+/* ========================================================== */
+
+/* --- Estilização dos Selects (Dropdowns) --- */
+
+.form-select {
+    /* 1. Remove a aparência padrão do navegador */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+
+    /* 2. Adiciona a nossa seta personalizada (amarela) */
+    /* Este é um ícone de seta (chevron-down) do Bootstrap, codificado em SVG */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23e0a800' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center; /* Posição do ícone */
+    background-size: 16px 12px; /* Tamanho do ícone */
+
+    /* 3. Aplica a identidade visual "divertida" */
+    font-family: var(--fonte-texto);
+    font-size: 1rem;
+    font-weight: 500; /* Texto normal, não "bold" */
+    color: var(--text-color);
+    padding: 0.75rem 2.5rem 0.75rem 1rem; /* Padding (direito maior para a seta) */
+    background-color: #f8f9fa; /* Fundo cinza claro */
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--border-radius-borbulha, 30px); /* Borda "pílula" */
+    transition: all 0.2s ease;
+}
+
+/* Quando o usuário clica no select */
+.form-select:focus {
+    background-color: #fff;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 0.2rem rgba(var(--primary-color-rgb), 0.25);
+    outline: none;
+}
+
+/* Estilo para a primeira opção "Selecione..." */
+.form-select option[value=""] {
+    color: #999;
+}
+
+/* Responsividade do formulário */
+@media (max-width: 768px) {
+    .form-container-card {
+        padding: 1.5rem;
+    }
+    .form-container-card h1 {
+        font-size: 2rem;
+    }
+    .form-section-title {
+        font-size: 1.4rem;
+    }
+}

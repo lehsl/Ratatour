@@ -1,0 +1,135 @@
+/* ratatour/css/pages/como-funciona.css */
+
+/* Container principal da página "Como Funciona" */
+.container-como-funciona {
+    max-width: 960px; /* Largura máxima para o conteúdo */
+    margin: 40px auto; /* Espaçamento superior/inferior e centralização */
+    padding: 0 15px; /* Preenchimento lateral para telas pequenas */
+}
+
+/* Título principal */
+.container-como-funciona .titulo-principal {
+    font-size: 2.8em;
+    font-weight: bold;
+    color: var(--primary-color, #ff6b6b); /* Usando variável de cor definida em main.css ou similar, com fallback */
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Subtítulo/Parágrafo introdutório */
+.container-como-funciona .subtitulo {
+    font-size: 1.1em;
+    color: var(--text-muted-color, #6c757d); /* Cor para texto mais suave, com fallback */
+    text-align: center;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+/* Container do acordeão */
+.como-funciona-accordion {
+    margin-top: 30px;
+}
+
+/* Item individual do acordeão */
+.como-funciona-item {
+    background-color: var(--white-color, #ffffff); /* Fundo branco para cada item */
+    border: 1px solid var(--border-color, #dee2e6); /* Borda sutil padrão */
+    border-radius: 8px; /* Cantos arredondados */
+    margin-bottom: 15px; /* Espaçamento entre os itens */
+    overflow: hidden; /* Garante que o border-radius seja aplicado */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* Sombra leve para profundidade */
+    /* Removida a transition: border-color 0.3s ease; daqui, não é necessária para o efeito desejado */
+}
+
+/* Botão da pergunta (cabeçalho do acordeão) */
+.como-funciona-pergunta {
+    width: 100%;
+    background-color: var(--light-bg-color, #f8f9fa); /* Fundo mais claro para o cabeçalho */
+    color: var(--secondary-color, #343a40); /* Cor do texto da pergunta */
+    padding: 18px 25px;
+    text-align: left;
+    font-size: 1.15em;
+    font-weight: 600;
+    border: none; /* Remove a borda padrão do botão */
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease, color 0.3s ease; /* Removida a transição de border-bottom */
+    /* Removida a border-bottom transparente, ela será adicionada condicionalmente */
+}
+
+.como-funciona-pergunta:hover {
+    background-color: var(--hover-bg-color, #e9ecef); /* Fundo no hover */
+    color: var(--primary-color, #ff6b6b);
+}
+
+/* Estilo do botão quando expandido (ativo) */
+.como-funciona-pergunta[aria-expanded="true"] {
+    background-color: var(--light-accent-color, #ffe6e6); /* Fundo avermelhado claro quando ativo */
+    color: var(--primary-color, #ff6b6b); /* Cor do texto quando ativo */
+    border-bottom: 1px solid var(--primary-color, #ff6b6b); /* Borda inferior vermelha */
+    border-radius: 8px 8px 0 0; /* Apenas os cantos superiores arredondados */
+}
+
+/* Ícone da seta (Bootstrap Icons) */
+.como-funciona-pergunta i {
+    font-size: 1.1em;
+    transition: transform 0.3s ease-in-out;
+    color: var(--icon-color, #6c757d); /* Cor padrão do ícone */
+}
+
+/* Rotação do ícone quando expandido */
+.como-funciona-pergunta[aria-expanded="true"] i {
+    transform: rotate(180deg);
+    color: var(--primary-color, #ff6b6b); /* Cor do ícone quando ativo */
+}
+
+/* Conteúdo da resposta do acordeão */
+.como-funciona-resposta {
+    max-height: 0; /* Escondido por padrão */
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding 0.4s ease-out; /* Transição para altura e padding */
+    padding: 0 25px; /* Padding horizontal inicial */
+    background-color: var(--white-color, #ffffff); /* Fundo branco para o corpo */
+    /* Removido o border-radius daqui, será aplicado apenas quando expandido */
+}
+
+/* Estilo do conteúdo quando expandido (controlado pela classe 'expanded' do JS) */
+.como-funciona-resposta.expanded {
+    max-height: 500px; /* Um valor grande o suficiente para acomodar o conteúdo */
+    padding: 20px 25px; /* Padding quando aberto */
+    background-color: var(--white-color, #ffffff); /* Fundo BRANCO, como na imagem */
+    border-top: none; /* Garante que não haja borda superior extra */
+    border-left: 1px solid var(--primary-color, #ff6b6b); /* Borda lateral vermelha */
+    border-right: 1px solid var(--primary-color, #ff6b6b); /* Borda lateral vermelha */
+    border-bottom: 1px solid var(--primary-color, #ff6b6b); /* Borda inferior vermelha */
+    border-radius: 0 0 8px 8px; /* Apenas os cantos inferiores arredondados */
+}
+
+.como-funciona-resposta p {
+    margin-bottom: 0; /* Remove margem inferior padrão de parágrafos */
+    color: var(--text-color, #495057); /* Cor do texto do corpo */
+    line-height: 1.7;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .container-como-funciona .titulo-principal {
+        font-size: 2.2em;
+    }
+    .container-como-funciona .subtitulo {
+        font-size: 1em;
+        margin-bottom: 30px;
+    }
+    .como-funciona-pergunta {
+        font-size: 1em;
+        padding: 15px 20px;
+    }
+    .como-funciona-resposta {
+        padding: 0 20px;
+    }
+    .como-funciona-resposta.expanded { /* Aplica o padding responsivo para o estado expanded */
+        padding: 15px 20px;
+    }
+}
